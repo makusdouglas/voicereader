@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Library - VoiceReader{% endblock %}
+
+{% block content %}
+<div class="library">
+    <div class="library-header">
+        <h1>My Library</h1>
+        <button id="import-btn" class="btn btn-primary">Import Book</button>
+    </div>
+
+    <!-- Upload modal -->
+    <div id="upload-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Import Book</h2>
+            <form id="upload-form">
+                <label>Title
+                    <input type="text" name="title" required>
+                </label>
+                <label>Author
+                    <input type="text" name="author">
+                </label>
+                <label>File (.epub or .pdf)
+                    <input type="file" name="file" accept=".epub,.pdf" required>
+                </label>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-upload" class="btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Import</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="books-grid" class="books-grid">
+        <!-- Populated by JS -->
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/app.js"></script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Configure Voices - VoiceReader{% endblock %}
+
+{% block content %}
+<div class="config-page" data-book-id="{{ book_id }}">
+    <div class="config-header">
+        <a href="/" class="btn">&larr; Library</a>
+        <h1 id="book-title">Book Configuration</h1>
+        <a href="/book/{{ book_id }}/read" class="btn btn-primary">Read &rarr;</a>
+    </div>
+
+    <section class="characters-section">
+        <div class="section-header">
+            <h2>Characters & Voices</h2>
+            <button id="add-character-btn" class="btn">+ Add Character</button>
+        </div>
+
+        <div id="characters-list" class="characters-list">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <section class="segments-preview">
+        <h2>Text Preview</h2>
+        <p class="hint">Click a dialogue segment to assign it to a character.</p>
+        <div class="chapter-nav">
+            <button id="prev-ch" class="btn">&larr;</button>
+            <span id="chapter-label">Chapter 0</span>
+            <button id="next-ch" class="btn">&rarr;</button>
+        </div>
+        <div id="segments-list" class="segments-list">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/config.js"></script>
+{% endblock %}

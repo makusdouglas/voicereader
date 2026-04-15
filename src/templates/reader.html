@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Reading - VoiceReader{% endblock %}
+
+{% block content %}
+<div class="reader-page" data-book-id="{{ book_id }}">
+    <div class="reader-header">
+        <a href="/book/{{ book_id }}/config" class="btn">&larr; Config</a>
+        <h1 id="book-title">Reading</h1>
+    </div>
+
+    <div class="reader-content">
+        <aside class="chapter-sidebar" id="chapter-sidebar">
+            <!-- Chapter list populated by JS -->
+        </aside>
+
+        <div class="text-display" id="text-display">
+            <!-- Segments rendered here -->
+        </div>
+    </div>
+
+    <div class="playback-controls">
+        <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="controls">
+            <button id="prev-seg" class="btn">&#9664;&#9664;</button>
+            <button id="play-btn" class="btn btn-primary btn-large">&#9654; Play</button>
+            <button id="next-seg" class="btn">&#9654;&#9654;</button>
+            <label class="speed-control">
+                Speed
+                <select id="speed-select">
+                    <option value="0.5">0.5x</option>
+                    <option value="0.75">0.75x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="2">2x</option>
+                </select>
+            </label>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/reader.js"></script>
+{% endblock %}
